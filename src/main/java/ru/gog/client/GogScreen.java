@@ -15,7 +15,8 @@ public class GogScreen extends Screen {
     private EditBox nameBox, skinBox, dialogueBox, titleBox;
     private Button runButton;
 
-    public GogScreen() { super(Component.literal("StoryMaker Studio")); }
+    public GogScreen() { this("Персонажи", "Проект готов к редактированию"); }
+    public GogScreen(String initialPage, String initialStatus) { super(Component.literal("StoryMaker Studio")); this.page = initialPage; this.status = initialStatus; }
 
     @Override protected void init() {
         clearWidgets();
@@ -83,7 +84,7 @@ public class GogScreen extends Screen {
         for (int i=0;i<values.length;i++) if (values[i].equals(current)) return values[(i+1)%values.length];
         return values[0];
     }
-    private void rebuild() { if (minecraft != null) { saveFields(); minecraft.setScreen(new GogScreenWithPage(page, status)); } }
+    private void rebuild() { if (minecraft != null) { saveFields(); minecraft.setScreen(new GogScreen(page, status)); } }
     private void saveFields() {
         StoryProject p = StoryProject.current();
         if (titleBox != null) p.title = titleBox.getValue();
