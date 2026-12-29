@@ -1,24 +1,65 @@
 package ru.gog.client;
+
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import ru.gog.StoryProject;
+
 public class GogScreen extends Screen {
-    public GogScreen() { super(Component.literal("GOG — Scene Editor")); }
+    private EditBox titleBox;
+    private EditBox descriptionBox;
+    private String status = "Проект загружается из config/storymaker/";
+
+    public GogScreen() { super(Component.literal("StoryMaker")); }
+
     @Override protected void init() {
-        int x=width/2-150, y=height/2-65;
-        addRenderableWidget(Button.builder(Component.literal("Сцены и объекты"), b -> {}).bounds(x,y,145,22).build());
-        addRenderableWidget(Button.builder(Component.literal("NPC / Персонажи"), b -> {}).bounds(x+155,y,145,22).build());
-        addRenderableWidget(Button.builder(Component.literal("Визуальные скрипты"), b -> minecraft.setScreen(new VisualScriptScreen())).bounds(x,y+30,145,22).build());
-        addRenderableWidget(Button.builder(Component.literal("Импорт моделей"), b -> {}).bounds(x+155,y+30,145,22).build());
-        addRenderableWidget(Button.builder(Component.literal("Редактор кода (F)"), b -> minecraft.setScreen(new CodeScreen())).bounds(x,y+60,145,22).build());
-        addRenderableWidget(Button.builder(Component.literal("Закрыть"), b -> onClose()).bounds(x+155,y+60,145,22).build());
+        StoryProject project = StoryProject.current();
+        int center = width / 2;
+        titleBox = new EditBox(font, center - 170, 62, 340, 20, Component.literal("Название истории"));
+        titleBox.setMaxLength(80);
+        titleBox.setValue(project.title);
+        addRenderableWidget(titleBox);
+
+        descriptionBox = new EditBox(font, center - 170, 92, 340, 20, Component.literal("Описание"));
+        descriptionBox.setMaxLength(240);
+        descriptionBox.setValue(project.description);
+        addRenderableWidget(descriptionBox);
+
+        addRenderableWidget(Button.builder(Component.literal("Сохранить проект"), b -> saveProject())
+                .bounds(center - 170, 124, 165, 24).build());
+        addRenderableWidget(Button.builder(Component.literal("Визуальный редактор"), b -> {
+            saveFields(); minecraft.setScreen(new VisualScriptScreen());
+        }).bounds(center + 5, 124, 165, 24).build());
+        addRenderableWidget(Button.builder(Component.literal("Текстовый сценарий (F)"), b -> {
+            saveFields(); minecraft.setScreen(new CodeScreen());
+        }).bounds(center - 170, 156, 165, 24).build());
+        addRenderableWidget(Button.builder(Component.literal("Закрыть"), b -> onClose())
+                .bounds(center + 5, 156, 165, 24).build());
     }
-    @Override public void render(GuiGraphics g,int mx,int my,float pt) {
+
+    private void saveFields() {
+        StoryProject project = StoryProject.current();
+        project.title = titleBox.getValue();
+        project.description = descriptionBox.getValue();
+    }
+
+    private void saveProject() {
+        saveFields();
+        status = StoryProject.current().save() ? "Проект сохранён!" : "Ошибка сохранения — смотри лог.";
+    }
+
+    @Override public void render(GuiGraphics g, int mx, int my, float pt) {
         renderBackground(g);
-        g.drawCenteredString(font,"GOG",width/2,height/2-105,0x66D9A5);
-        g.drawCenteredString(font,"Редактор игровых сцен внутри Minecraft",width/2,height/2-88,0xFFFFFF);
-        super.render(g,mx,my,pt);
+        g.fill(width / 2 - 190, 25, width / 2 + 190, 205, 0xE8171D29);
+        g.drawCenteredString(font, "STORYMAKER", width / 2, 34, 0xFFFF9A35);
+        g.drawCenteredString(font, "Редактор сюжетов для Minecraft 1.20.1", width / 2, 48, 0xFFE7E7E7);
+        g.drawString(font, "Название проекта", width / 2 - 170, 52, 0xFFFFC078);
+        g.drawString(font, "Краткое описание", width / 2 - 170, 82, 0xFFFFC078);
+        super.render(g, mx, my, pt);
+        g.drawCenteredString(font, status, width / 2, 190, 0xFFB8C6D9);
     }
-    @Override public boolean isPauseScreen(){ return false; }
+
+    @Override public boolean isPauseScreen() { return false; }
 }
