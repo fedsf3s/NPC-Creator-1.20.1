@@ -63,13 +63,13 @@ public class StoryNpc extends PathfinderMob {
     public boolean isPersistenceRequired() { return true; }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
+    public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putString("StoryDialogue", getDialogue());
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
+    public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("StoryDialogue")) setDialogue(tag.getString("StoryDialogue"));
         if (getCustomName() != null) setCustomNameVisible(true);
