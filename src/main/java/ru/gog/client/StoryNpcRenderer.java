@@ -8,7 +8,7 @@ import ru.gog.entity.StoryNpc;
 
 public class StoryNpcRenderer extends MobRenderer<StoryNpc, HumanoidModel<StoryNpc>> {
     private static final ResourceLocation TEXTURE =
-            new ResourceLocation("minecraft", "textures/entity/zombie/zombie.png");
+            new ResourceLocation("minecraft", "textures/entity/player/wide/steve.png");
 
     public StoryNpcRenderer(EntityRendererProvider.Context context) {
         super(context, new HumanoidModel<>(context.bakeLayer(net.minecraft.client.model.geom.ModelLayers.PLAYER)), 0.5F);
