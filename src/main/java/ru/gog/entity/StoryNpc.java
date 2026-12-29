@@ -13,7 +13,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import ru.gog.client.DialogueScreen;
+import net.minecraftforge.fml.DistExecutor;
+import ru.gog.client.ClientDialogue;
 
 public class StoryNpc extends PathfinderMob {
     private static final EntityDataAccessor<String> DIALOGUE =
@@ -52,8 +53,8 @@ public class StoryNpc extends PathfinderMob {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         if (level().isClientSide) {
             String name = getCustomName() == null ? "Персонаж" : getCustomName().getString();
-            net.minecraft.client.Minecraft.getInstance().setScreen(
-                    new DialogueScreen(name, getDialogue()));
+            DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> ClientDialogue.open(name, getDialogue()));
         }
         return InteractionResult.sidedSuccess(level().isClientSide);
     }
