@@ -3,7 +3,7 @@ loaderVersion="[47,)"
 license="All Rights Reserved"
 [[mods]]
 modId="gog"
-version="0.2.0"
+version="0.1.0"
 displayName="StoryMaker"
 authors="Tuuux"
 description='''StoryMaker: an in-game story project editor with visual event blocks and a text script workspace.'''
