@@ -21,6 +21,11 @@ public final class StoryProject {
     public String chapter = "Глава 1";
     public String script = "// Сценарий StoryMaker\n";
     public List<String> nodes = new ArrayList<>();
+    public String characterName = "Главный герой";
+    public String skinPath = "";
+    public String emotion = "Нейтральная";
+    public String animation = "Ожидание";
+    public List<String> timeline = new ArrayList<>();
 
     private static StoryProject current;
 
@@ -37,6 +42,7 @@ public final class StoryProject {
                 StoryProject loaded = GSON.fromJson(Files.readString(FILE, StandardCharsets.UTF_8), StoryProject.class);
                 if (loaded != null) {
                     if (loaded.nodes == null) loaded.nodes = new ArrayList<>();
+                    if (loaded.timeline == null) loaded.timeline = new ArrayList<>();
                     if (loaded.script == null) loaded.script = "";
                     return loaded;
                 }
